@@ -1,17 +1,25 @@
 <div align="center">
 
-# Learn LLM with Atariya
+# Learn LLM with Python: A Hands-On LLM Tutorial
 
-**Learn how LLMs actually work by building the pieces yourself — one concept, one runnable file, one set of notes at a time.**
+*by Atariya*
+
+**Learn how large language models (LLMs) actually work by building the pieces yourself in Python: one concept, one runnable file, one set of notes at a time.**
 
 [![Python](https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Topic: LLM](https://img.shields.io/badge/Topic-LLM%20Engineering-8A2BE2)](#the-learning-path)
+[![Updated daily](https://img.shields.io/github/last-commit/DeepakAtariya/learn-llm-python?label=updated)](https://github.com/DeepakAtariya/learn-llm-python/commits/main)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](#contributing)
 
 </div>
 
 ---
+
+A free, beginner-friendly **LLM tutorial in Python** covering tokens and tokenization,
+embeddings, semantic search, chat completion APIs, streaming, a multi-provider
+(Groq / Ollama / OpenAI-compatible) wrapper, and **prompt engineering**, building
+toward RAG, tool calling and AI agents.
 
 No framework magic. No `pip install langchain` and hope. Every topic here is a short
 explainer written in plain language, next to code you can run and break. If you are a
@@ -74,12 +82,12 @@ produces *worse* answers than retrieving five good chunks.
 ## Quickstart
 
 ```bash
-git clone https://github.com/DeepakAtariya/learn-llm-with-atariya.git
-cd learn-llm-with-atariya
+git clone https://github.com/DeepakAtariya/learn-llm-python.git
+cd learn-llm-python
 
 python -m venv .venv
-.venv\Scripts\activate          # Windows
-# source .venv/bin/activate     # macOS / Linux
+source .venv/bin/activate       # macOS / Linux
+# .venv\Scripts\activate        # Windows
 
 pip install -r requirements.txt
 
@@ -147,8 +155,7 @@ Everything is read from `.env` — see [`.env.example`](.env.example).
 | `GROQ_MODEL` | Model served over Groq | `openai/gpt-oss-120b` |
 | `OLLAMA_MODEL` | Local model via Ollama | `llama3.2` |
 | `INPUT_PRICE` / `OUTPUT_PRICE` | USD per 1M tokens, for cost tracking | — |
-
-`index.py` additionally reads `ANTHROPIC_API_KEY` from the environment.
+| `ANTHROPIC_API_KEY` | Anthropic key, used only by `index.py` (export it in your shell) | — |
 
 ## Roadmap
 
