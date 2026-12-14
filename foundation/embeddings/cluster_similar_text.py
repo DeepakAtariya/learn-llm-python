@@ -1,6 +1,9 @@
-from sklearn.cluster import KMeans
+from typing import cast
+
+from sklearn.cluster import KMeans  # pyright: ignore[reportMissingTypeStubs]  (sklearn ships no type hints)
 from index import embed
 import numpy as np
+from numpy.typing import NDArray
 
 # Pretend these are customer feedback messages
 feedback = [
@@ -34,8 +37,8 @@ print(f"Embeddings matrix shape: {embeddings.shape}")
 # Step 2: Cluster into 4 groups
 # KMeans will pick 4 "center points" in 384-D space
 # and assign each text to its nearest center
-kmeans = KMeans(n_clusters=4, random_state=42, n_init=10)
-labels = kmeans.fit_predict(embeddings)
+kmeans = KMeans(n_clusters=4, random_state=42, n_init=10)  # pyright: ignore[reportArgumentType]  (pyright misreads sklearn's untyped signature)
+labels = cast(NDArray[np.int32], kmeans.fit_predict(embeddings))  # pyright: ignore[reportUnknownMemberType]
 
 # Step 3: Print results grouped by cluster
 print(f"\nLabels assigned: {labels}\n")

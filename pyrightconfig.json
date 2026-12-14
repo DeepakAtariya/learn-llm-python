@@ -1,0 +1,10 @@
+{
+    "include": ["foundation", "index.py"],
+    "typeCheckingMode": "strict",
+    "venvPath": ".",
+    "venv": ".venv",
+    "executionEnvironments": [
+        { "root": "foundation/embeddings" },
+        { "root": "." }
+    ]
+}

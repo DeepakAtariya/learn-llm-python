@@ -18,6 +18,9 @@ explainer written in plain language, next to code you can run and break. If you 
 backend engineer who keeps hearing "embeddings", "context window", "RAG" and wants the
 real mental model instead of vibes — start at the top and work down.
 
+> 📅 **Learning in public, updated daily.** New notes and code land here as I learn.
+> ⭐ Star or 👀 watch the repo to follow along.
+
 ## Why this repo exists
 
 Most LLM tutorials hand you a framework and a working demo. You ship something, but you
@@ -46,6 +49,7 @@ Work through it in this order. Each step assumes the one above.
 | 6 | **Streaming** | — | [`streaming_chat_completion.py`](foundation/chat_completion_api/streaming_chat_completion.py) | Token-by-token output and reading real usage numbers |
 | 7 | **Provider abstraction** | — | [`provider_agnostic_wrapper.py`](foundation/chat_completion_api/provider_agnostic_wrapper.py) | Swap Groq ↔ Ollama without your app knowing. Adding a provider = one subclass, one factory line |
 | 8 | **Production patterns** | — | [`index.py`](index.py) | Caching, retry with backoff, structured JSON output, cost tracking, fallbacks |
+| 9 | **Prompt design** | [`basics.md`](foundation/prompt_fundamentals/basics.md) · [`few-shots.md`](foundation/prompt_fundamentals/few-shots.md) · [`reasoning-prompts.md`](foundation/prompt_fundamentals/reasoning-prompts.md) · [`prompt-iteration.md`](foundation/prompt_fundamentals/prompt-iteration.md) | — | Prompt anatomy, delimiters, prompt injection, few-shot examples, reasoning prompts, and iterating on a prompt like code |
 
 ## A taste of the notes
 
@@ -124,6 +128,11 @@ foundation/
     plain_chat_completion.py          blocking request
     streaming_chat_completion.py      streamed + usage accounting
     provider_agnostic_wrapper.py      the provider abstraction
+  prompt_fundamentals/              9 · how to write prompts that hold up
+    basics.md                         anatomy, delimiters, prompt injection
+    few-shots.md                      teaching by example
+    reasoning-prompts.md              getting the model to think first
+    prompt-iteration.md               treating prompts like code
 index.py                            8 · production patterns end to end
 ```
 
@@ -147,6 +156,8 @@ Everything is read from `.env` — see [`.env.example`](.env.example).
 - [x] Embeddings, similarity, ranking, clustering
 - [x] Chat Completions — blocking and streaming
 - [x] Provider-agnostic wrapper
+- [x] Prompt design — anatomy, few-shot, reasoning, iteration
+- [ ] Structured outputs — reliable JSON
 - [ ] Chunking strategies
 - [ ] Vector databases
 - [ ] RAG end to end — hybrid search, re-ranking

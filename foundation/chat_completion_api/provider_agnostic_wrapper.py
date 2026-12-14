@@ -16,10 +16,11 @@ import os
 import time
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
-from typing import Iterator, Optional
+from typing import Iterator, Optional, cast
 
 from dotenv import load_dotenv
 from openai import OpenAI
+from openai.types.chat import ChatCompletionMessageParam
 
 load_dotenv()
 
@@ -69,7 +70,8 @@ class OpenAICompatibleProvider(Provider):
         self._usage = None  # reset for this call
         response = self.client.chat.completions.create(
             model=self.model,
-            messages=messages,  # plain dicts are accepted
+            # neutral dicts -> SDK type; the vendor type stays inside the adapter
+            messages=cast(list[ChatCompletionMessageParam], messages),
             stream=True,
             stream_options={"include_usage": True},
         )

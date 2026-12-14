@@ -1,4 +1,10 @@
-def cosine_similarity(a: np.ndarray, b: np.ndarray) -> float:
+import numpy as np
+from numpy.typing import NDArray
+
+from index import embed
+
+
+def cosine_similarity(a: NDArray[np.float32], b: NDArray[np.float32]) -> float:
     return float(np.dot(a, b) / (np.linalg.norm(a) * np.linalg.norm(b)))
 
 # Predict BEFORE running: rank from most similar to least similar
@@ -15,7 +21,7 @@ query = "I love programming"
 query_vec = embed(query)
 
 print(f"Query: {query!r}\n")
-results = []
+results: list[tuple[float, str]] = []
 for c in candidates:
     sim = cosine_similarity(query_vec, embed(c))
     results.append((sim, c))

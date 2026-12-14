@@ -15,10 +15,12 @@ What this demonstrates:
 - Fallback strategy
 """
 
-import os
 import json
+import os
 import time
 import hashlib
+from typing import Any
+
 from anthropic import Anthropic, APIError
 
 # ============================================
@@ -28,7 +30,7 @@ from anthropic import Anthropic, APIError
 client = Anthropic(api_key=os.environ["ANTHROPIC_API_KEY"])
 
 # Simple in-memory cache
-cache = {}
+cache: dict[str, dict[str, Any]] = {}
 
 # Cost tracking (Claude Sonnet 4 pricing)
 total_cost = 0.0
@@ -40,7 +42,7 @@ PRICE_OUTPUT = 15.0 / 1_000_000  # $15 per 1M output tokens
 # Core function with all production patterns
 # ============================================
 
-def extract_skills(resume_text: str, max_retries: int = 3) -> dict:
+def extract_skills(resume_text: str, max_retries: int = 3) -> dict[str, Any]:
     """
     Extract skills from a resume using Claude.
     
@@ -89,7 +91,6 @@ Return JSON with this exact structure:
             response = client.messages.create(
                 model="claude-sonnet-4-6",
                 max_tokens=1000,
-                temperature=0.0,  # Deterministic for extraction
                 system=system_prompt,
                 messages=[{"role": "user", "content": user_prompt}]
             )
@@ -104,7 +105,8 @@ Return JSON with this exact structure:
                   f"{response.usage.output_tokens} out | cost: ${cost:.5f}")
             
             # 5. Parse JSON
-            content = response.content[0].text.strip()
+            # content is a list of blocks (text, thinking, tool_use...) — take the first text one
+            content = next((b.text for b in response.content if b.type == "text"), "").strip()
             
             # Strip markdown code blocks if present
             if content.startswith("```"):
@@ -113,7 +115,7 @@ Return JSON with this exact structure:
                     content = content[4:]
                 content = content.strip()
             
-            result = json.loads(content)
+            result: dict[str, Any] = json.loads(content)
             
             # 6. Cache successful result
             cache[cache_key] = result
@@ -133,13 +135,11 @@ Return JSON with this exact structure:
     return fallback_extraction(resume_text)
 
 
-def fallback_extraction(resume_text: str) -> dict:
+def fallback_extraction(resume_text: str) -> dict[str, Any]:
     """
     Simple regex-based fallback when LLM fails.
     Not as good as LLM but ensures the service stays up.
     """
-    import re
-    
     print("Using fallback extraction (regex-based)")
     
     # Common technical keywords (extend this list in production)
@@ -151,7 +151,7 @@ def fallback_extraction(resume_text: str) -> dict:
         "openai", "claude", "llm", "mcp", "vertex ai"
     ]
     
-    found = []
+    found: list[dict[str, Any]] = []
     text_lower = resume_text.lower()
     for keyword in tech_keywords:
         if keyword in text_lower:
@@ -168,12 +168,12 @@ def fallback_extraction(resume_text: str) -> dict:
 # Hallucination detector
 # ============================================
 
-def detect_hallucinations(resume_text: str, extracted: dict) -> list:
+def detect_hallucinations(resume_text: str, extracted: dict[str, Any]) -> list[str]:
     """
     Check if extracted skills actually exist in the resume.
     This is an evaluation technique the JD mentions.
     """
-    hallucinations = []
+    hallucinations: list[str] = []
     text_lower = resume_text.lower()
     
     for skill in extracted.get("skills", []):

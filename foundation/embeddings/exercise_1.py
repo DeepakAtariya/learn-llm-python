@@ -1,10 +1,11 @@
 from sentence_transformers import SentenceTransformer
 import numpy as np
+from numpy.typing import NDArray
 
 # Load the model (first call downloads ~80MB; subsequent calls are cached)
 model = SentenceTransformer("all-MiniLM-L6-v2")
 
-def embed(text: str) -> np.ndarray:
+def embed(text: str) -> NDArray[np.float32]:
     """Return a numpy array embedding for the given text."""
     return model.encode(text, convert_to_numpy=True)
 

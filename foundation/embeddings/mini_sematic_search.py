@@ -20,7 +20,7 @@ doc_embeddings = [embed(doc) for doc in documents]
 print(f"Embedded {len(doc_embeddings)} documents.\n")
 
 # Step 2: Search function
-def search(query, top_k=3):
+def search(query: str, top_k: int = 3) -> list[tuple[float, str]]:
     query_vec = embed(query)
     scores = [
         (cosine_similarity(query_vec, doc_vec), doc)
