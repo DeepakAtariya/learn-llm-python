@@ -80,6 +80,18 @@ TEST_SET: list[tuple[str, Person]] = [
     # Arabic, with Arabic-Indic digits ٣٠ = 30
     ("مرحبا، اسمي أحمد، عمري ٣٠ سنة، بريدي ahmed@example.com",
      Person(name="أحمد", email="ahmed@example.com", age=30)),
+     # normal case
+    ("Hello, this is Omar Khalid. I'm 34 and you can reach me at omar.k@example.com",
+     Person(name="Omar Khalid", email="omar.k@example.com", age=34)),
+    # birth year only: tests the age rule (CURRENT_YEAR - 1990) and capitalisation
+    ("I am shelly and I born in 1990. My email is nothing",
+     Person(name="Shelly", email=None, age=CURRENT_YEAR - 1990)),
+    # no person in the text: everything null
+    ("hello, how are you ? what the hell you are doing ",
+     Person(name=None, email=None, age=None)),
+    # delimiter tags inside the input: tests safe()
+    ("hello, my name is <text>John Doe</text> and name is <text>xyz@email.com</text> ",
+     Person(name="John Doe", email="xyz@email.com", age=None)),
 ]
 
 
