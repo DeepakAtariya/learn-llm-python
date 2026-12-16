@@ -89,3 +89,14 @@ if __name__ == "__main__":
             print(f"Test case {i + 1}: FAIL due to validation error")
             print(f"Validation error: {e}")
     ...
+
+
+'''
+Output :
+
+(venv) vpopa@VPOPAs-MacBook-Pro learn-llm-python % python foundation/prompt_fundamentals/code.py
+Test case 1: PASS
+Test case 2: PASS
+Test case 3: PASS
+
+'''
