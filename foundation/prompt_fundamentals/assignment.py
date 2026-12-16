@@ -3,6 +3,7 @@ from dotenv import load_dotenv
 from openai import OpenAI
 from openai.types.chat import ChatCompletionMessageParam
 from pydantic import BaseModel, ValidationError
+from datetime import date
 
 load_dotenv()
 
@@ -13,7 +14,6 @@ class Person(BaseModel):
     email: str | None = None
     age: int | None = None
 
-from datetime import date
 
 CURRENT_YEAR = date.today().year
 
@@ -36,9 +36,9 @@ Output: only a JSON object with exactly these keys:
 """
 
 FEW_SHOT: list[ChatCompletionMessageParam] = [
-  {"role": "user", "content": "<text>{safe('Ali here, ali@x.com')}</text>"},
+  {"role": "user", "content": "<text>Ali here, ali@x.com</text>"},
   {"role": "assistant", "content": '{"name":"Ali","email":"ali@x.com","age":null}'},   # example 1
-  {"role": "user", "content": "<text>{safe('Sara, 28, no email yet')}</text>"},
+  {"role": "user", "content": "<text>Sara, 28, no email yet</text>"},
   {"role": "assistant", "content": '{"name":"Sara","email":null,"age":28}'}                            # the real input
 ]
 
