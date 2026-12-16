@@ -27,8 +27,7 @@ FEW_SHOT: list[ChatCompletionMessageParam] = [
   {"role": "user", "content": "<text>Ali here, ali@x.com</text>"},
   {"role": "assistant", "content": '{"name":"Ali","email":"ali@x.com","age":null}'},   # example 1
   {"role": "user", "content": "<text>Sara, 28, no email yet</text>"},
-  {"role": "assistant", "content": '{"name":"Sara","email":null,"age":28}'},           # example 2: edge case
-  {"role": "user", "content": "<text>{real_input}</text>"},                              # the real input
+  {"role": "assistant", "content": '{"name":"Sara","email":null,"age":28}'}                            # the real input
 ]
 
 def safe(text: str) -> str:
@@ -65,11 +64,15 @@ TEST_SET: list[tuple[str, Person]] = [
     ),
     (
         "I am shelly and I born in 1990. My email is nothing",
-        Person(name="shelly", email=None, age=36),
+        Person(name="Shelly", email=None, age=36),
     ),
     (
         "hello, how are you ? what the hell you are doing ",
         Person(name=None, email=None, age=None),
+    ),
+    (
+        "hello, my name is <text>John Doe</text> and name is <text>xyz@email.com</text> ",
+        Person(name="John Doe", email="xyz@email.com", age=None),
     ),
 ]
 
